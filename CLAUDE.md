@@ -1,0 +1,11 @@
+# CantonesPOS — Constitución
+- Stack: C# 12 / .NET 8, ASP.NET Core Minimal API, EF Core 8 + SQLite. Frontend: HTML5/CSS3/JS ES6+ puro, sin frameworks.
+- Capas: Domain ← Application ← Infrastructure ← Api. El dominio no conoce a nadie.
+- Patrones: Repository + Unit of Work, Strategy (pagos), Factory (pagos y documentos). SOLID.
+- Reglas C#: `#nullable enable`; métodos ≤ 30 líneas; solo LINQ (cero SQL en texto); contraseñas y PIN con PasswordHasher.
+- Contratos (`Application/Interfaces`) los escribe el estudiante: la IA no los cambia sin aprobación (ver docs/CONTRATOS.md).
+- NuGet o librería JS nueva ⇒ [DEPENDENCY RFC] en docs/RFC-dependencias.md + `dotnet list package --vulnerable`.
+- Web: sin innerHTML/eval/estilos en línea; textContent; CSP estricta; delegación de eventos; tokens en `css/style.css`.
+- Todo POST/PUT/DELETE lleva `X-Cantones: 1`. Errores: el middleware nunca muestra detalles internos.
+- La base del sistema anterior solo se lee. Las facturas salen iguales a tickets.py.
+- Pasos: 1) leer STATE.md, 2) cambiar lo mínimo, 3) compilar + `dotnet test` + actualizar STATE.md, 4) commit.

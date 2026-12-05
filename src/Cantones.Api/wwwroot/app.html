@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3D2914">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Cantones Mis Delicias</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icono-192.png">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/panel.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/caja.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="sr-only" href="#vista">Saltar al contenido</a>
+  <div class="app">
+    <nav class="riel" aria-label="Menú principal">
+      <div class="marca">
+        <img src="/img/logo.png" alt="" width="42" height="42">
+        <div><strong>Cantones</strong><span>Mis Delicias</span></div>
+      </div>
+      <button type="button" class="boton-campana" id="btn-alertas" hidden><span data-icono="campana"></span><span>Alertas</span><b class="contador" id="cnt-alertas" hidden></b></button>
+      <div class="riel-nav" id="nav">
+        <button type="button" data-vista="inicio" data-permisos="VerReportes" hidden><span data-icono="inicio"></span><span>Inicio</span></button>
+        <button type="button" data-vista="envivo" data-permisos="VerPanelEnVivo" hidden><span data-icono="actividad"></span><span>En vivo</span></button>
+        <button type="button" data-vista="ventas" data-permisos="CrearVentas" hidden><span data-icono="ventas"></span><span>Ventas</span></button>
+        <button type="button" data-vista="fiados" data-permisos="CobrarFiados" hidden><span data-icono="reloj"></span><span>Fiados</span><b class="contador" id="cnt-fiados" hidden></b></button>
+        <button type="button" data-vista="facturas" data-permisos="VerVentas" hidden><span data-icono="facturas"></span><span>Facturas</span></button>
+        <button type="button" data-vista="mandados" data-permisos="Mandados,CobrarFiados" hidden><span data-icono="alerta"></span><span id="txt-morosos">Morosos</span></button>
+        <button type="button" data-vista="clientes" data-permisos="GestionarClientes" hidden><span data-icono="usuarios"></span><span>Clientes</span></button>
+        <button type="button" data-vista="reportes" data-permisos="VerEstadisticas" hidden><span data-icono="grafico"></span><span>Reportes</span></button>
+        <button type="button" data-vista="bitacora" data-permisos="VerBitacora" hidden><span data-icono="cuenta"></span><span>Bitácora</span></button>
+        <button type="button" data-vista="mandadococina" data-permisos="VerReportes" hidden><span data-icono="lista"></span><span>Mandado a cocina</span></button>
+        <button type="button" data-vista="gastos" data-permisos="Gastos" hidden><span data-icono="dolar"></span><span>Gastos</span></button>
+        <button type="button" data-vista="cierre" data-permisos="CerrarCaja" hidden><span data-icono="efectivo"></span><span>Cierre de caja</span></button>
+        <button type="button" data-vista="productos" data-permisos="ModificarProductos" hidden><span data-icono="cuadros"></span><span>Productos</span></button>
+        <button type="button" data-vista="usuarios" data-permisos="GestionarUsuarios" hidden><span data-icono="escudo"></span><span>Usuarios</span></button>
+        <button type="button" data-vista="red" data-permisos="ConfigurarSistema" hidden><span data-icono="imprimir"></span><span>Red e impresora</span></button>
+        <button type="button" data-vista="ajustes" data-permisos="ConfigurarSistema" hidden><span data-icono="ajustes"></span><span>Ajustes</span></button>
+        <button type="button" class="mas-movil" id="btn-mas"><span data-icono="menu"></span><span>Más</span></button>
+      </div>
+      <div class="riel-usuario">
+        <div class="fila">
+          <span class="avatar" id="avatar">·</span>
+          <div><strong id="nombre-usuario">—</strong><small id="rol-usuario">—</small></div>
+        </div>
+        <div class="estado-linea" id="estado-linea"><i></i><span>En línea</span></div>
+        <div class="acciones-usuario">
+          <button type="button" class="btn-riel" id="btn-cuenta"><span data-icono="llave"></span><span>Mi cuenta</span></button>
+          <button type="button" class="btn-riel" id="btn-salir"><span data-icono="salir"></span><span>Salir</span></button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="vista" id="vista" tabindex="-1">
+      <section class="ventas" id="v-ventas" aria-label="Ventas" hidden>
+        <div class="catalogo">
+          <div class="barra-superior">
+            <button type="button" class="btn btn-borde btn-volver" id="btn-volver-menu" hidden><span data-icono="flecha-izq"></span><span id="txt-volver">Mesas</span></button>
+            <h2 class="titulo-panel" id="titulo-panel">Menú</h2>
+            <label class="buscador" id="caja-buscar"><span data-icono="buscar"></span><span class="sr-only">Buscar plato</span>
+              <input id="buscar" type="search" placeholder="Buscar producto por nombre…" autocomplete="off"><kbd>/</kbd></label>
+          </div>
+          <div id="panel-menu" class="panel-menu">
+            <div class="categorias-tarjetas" id="categorias" role="group" aria-label="Categorías"></div>
+            <div class="productos" id="productos" aria-live="polite"></div>
+          </div>
+          <div id="panel-mapa" class="panel-mapa" hidden>
+            <div class="leyenda-mapa" id="leyenda-mapa"><span><i class="libre"></i>Libre</span><span><i class="ocupada"></i>Ocupada</span>
+              <span><b class="sello-cocina si">✓</b>Mandado a cocina</span><span><b class="sello-cocina no">!</b>Sin mandar</span><strong class="resumen-mapa" id="resumen-mapa"></strong></div>
+            <div class="grilla-mapa" id="grilla-mapa" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <aside class="cuenta" id="cuenta" aria-label="Cuenta actual">
+          <div class="cuenta-cabeza">
+            <div class="titulo"><h2 id="cuenta-titulo">Cuenta</h2>
+              <span class="etiqueta ambar" id="cuenta-estado">Venta rápida</span>
+              <button type="button" class="cerrar cerrar-hoja" id="cerrar-hoja" aria-label="Cerrar cuenta">×</button></div>
+            <p id="cuenta-sub">Tocá Mesas, Pedidos o Delivery. O armá el pedido y mandalo a cocina: queda en Pendientes.</p>
+            <div class="fila-cliente">
+              <button type="button" class="btn btn-borde btn-cliente" id="btn-cliente"><span data-icono="persona"></span><span id="txt-cliente">Agregar nombre del cliente</span></button>
+              <button type="button" class="btn btn-borde btn-mas-cuenta" id="btn-mas-cuenta" aria-label="Descuento"><span data-icono="porcentaje"></span></button>
+            </div>
+          </div>
+          <div class="cuenta-lineas" id="lineas"></div>
+          <div class="cuenta-pie">
+            <div class="fila-total"><span>Subtotal</span><span id="t-subtotal">C$ 0.00</span></div>
+            <div class="fila-total linea-descuento" id="fila-descuento" hidden><span id="t-desc-texto">Descuento</span><span id="t-descuento">C$ 0.00</span></div>
+            <div class="fila-total" id="fila-envio" hidden><span>Envío</span><span id="t-envio">C$ 0.00</span></div>
+            <div class="fila-total grande"><span>Cobrar en caja</span><strong id="t-total">C$ 0.00</strong></div>
+            <button type="button" class="btn btn-miel btn-grande btn-pagar" id="btn-cobrar">Pagar</button>
+            <button type="button" class="btn btn-verde btn-grande" id="btn-cocina"><span data-icono="fuego"></span>Mandar a cocina</button>
+            <div class="acciones-secundarias">
+              <button type="button" class="enlace" id="btn-nueva">+ Nueva venta</button>
+              <button type="button" class="enlace" id="btn-prefactura">Prefactura</button>
+              <button type="button" class="enlace peligro" id="btn-cancelar">Cancelar pedido</button>
+            </div>
+          </div>
+        </aside>
+        <button type="button" class="barra-cuenta-movil" id="barra-movil"><span id="movil-platos">Ver cuenta</span><span id="movil-total">C$ 0.00</span></button>
+        <nav class="barra-tipos" id="tipos" aria-label="Mesas, pedidos, delivery, venta rápida y pendientes">
+          <button type="button" data-tipo="Mesa"><span data-icono="mesas"></span><span>Mesas</span><b class="contador" data-cuenta="Mesa" hidden></b></button>
+          <button type="button" data-tipo="ParaLlevar"><span data-icono="ventas"></span><span>Pedidos</span><b class="contador" data-cuenta="ParaLlevar" hidden></b></button>
+          <button type="button" data-tipo="Delivery"><span data-icono="moto"></span><span>Delivery</span><b class="contador" data-cuenta="Delivery" hidden></b></button>
+          <button type="button" data-tipo="VentaRapida" aria-pressed="true"><span data-icono="rayo"></span><span>Venta rápida</span></button>
+          <button type="button" data-tipo="Pendientes"><span data-icono="reloj"></span><span>Pendientes</span><b class="contador" data-cuenta="Pendientes" hidden></b></button>
+        </nav>
+      </section>
+
+      <section class="cocina-vista" id="v-cocina" aria-label="Cocina" hidden>
+        <div class="encabezado"><div><h1>Cocina</h1></div><div class="resumen" id="cocina-resumen"></div></div>
+        <div class="comandas" id="comandas"></div>
+      </section>
+
+      <section id="v-inicio" aria-label="Inicio" hidden></section>
+      <section id="v-envivo" aria-label="En vivo" hidden></section>
+      <section id="v-fiados" aria-label="Fiados" hidden></section>
+      <section id="v-facturas" aria-label="Facturas" hidden></section>
+      <section id="v-mandados" aria-label="Morosos y mandados" hidden></section>
+      <section id="v-clientes" aria-label="Clientes" hidden></section>
+      <section id="v-reportes" aria-label="Reportes" hidden></section>
+      <section id="v-bitacora" aria-label="Bitácora" hidden></section>
+      <section id="v-mandadococina" aria-label="Mandado a cocina" hidden></section>
+      <section id="v-gastos" aria-label="Gastos" hidden></section>
+      <section id="v-cierre" aria-label="Cierre de caja" hidden></section>
+      <section id="v-productos" aria-label="Productos" hidden></section>
+      <section id="v-usuarios" aria-label="Usuarios" hidden></section>
+      <section id="v-red" aria-label="Red e impresora" hidden></section>
+      <section id="v-ajustes" aria-label="Ajustes" hidden></section>
+    </main>
+  </div>
+
+  <dialog id="dlg-cobro" class="cobro" aria-labelledby="cobro-titulo"></dialog>
+  <dialog id="dlg-cliente" aria-labelledby="cliente-titulo"></dialog>
+  <dialog id="dlg-nota" aria-labelledby="nota-titulo"></dialog>
+  <dialog id="dlg-confirmar" aria-labelledby="confirmar-titulo"></dialog>
+  <iframe class="marco-impresion" id="marco-impresion" title="Impresión de tickets" tabindex="-1" aria-hidden="true"></iframe>
+</body>
+</html>

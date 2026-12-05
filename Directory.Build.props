@@ -1,0 +1,7 @@
+<Project>
+  <!-- GHSA-2m69-gcr7-jv3q afecta al SQLite nativo que trae EF Core y aún no tiene versión corregida en NuGet.
+       Riesgo aceptado y documentado en docs/RFC-dependencias.md (solo consultas parametrizadas; respaldos .db solo del administrador). -->
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-2m69-gcr7-jv3q" />
+  </ItemGroup>
+</Project>

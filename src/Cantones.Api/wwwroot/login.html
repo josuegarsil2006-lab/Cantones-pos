@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3D2914">
+  <title>Ingresar · Cantones Mis Delicias</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/login.css">
+  <script type="module" src="/js/login.js"></script>
+</head>
+<body class="pagina-login">
+  <main class="login">
+    <section class="login-arte" aria-hidden="true">
+      <div class="login-centro">
+        <img class="login-logo" src="/img/logo.png" alt="" width="220" height="220">
+        <strong class="login-nombre">Cantones Mis Delicias</strong>
+        <span class="login-lugar">Matagalpa · Nicaragua</span>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <form id="form-login" class="tarjeta-login" novalidate>
+        <img class="logo-movil" src="/img/logo.png" alt="Cantones Mis Delicias" width="120" height="56">
+        <h2>Bienvenido</h2>
+        <p class="sub">Ingresá con tu usuario para abrir la caja.</p>
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input class="entrada" id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="40">
+        </div>
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input class="entrada" id="contrasena" name="contrasena" type="password" autocomplete="current-password" required maxlength="128">
+        </div>
+        <p id="error-login" class="error-form" role="alert" hidden></p>
+        <button class="btn btn-miel btn-grande" type="submit">Ingresar</button>
+        <p class="pie-login">Cada persona entra con su propio usuario: Cajero, Gerente o Administrador.</p>
+      </form>
+
+      <form id="form-inicio" class="tarjeta-login ancha" novalidate hidden>
+        <h2>Primer arranque</h2>
+        <p class="sub">Creá las tres cuentas. Contraseñas de 8 o más caracteres con letras y números. El PIN sirve para autorizar descuentos, anulaciones y retiros (no uses 0000 ni 1234).</p>
+        <fieldset class="grupo-cuenta" data-rol="Administrador">
+          <legend>Administrador</legend>
+          <input class="entrada" name="Administrador-usuario" placeholder="Usuario" autocomplete="off" required maxlength="40" aria-label="Usuario del administrador">
+          <input class="entrada" name="Administrador-nombre" placeholder="Nombre completo" required maxlength="80" aria-label="Nombre del administrador">
+          <input class="entrada" name="Administrador-contrasena" type="password" placeholder="Contraseña" autocomplete="new-password" required aria-label="Contraseña del administrador">
+          <input class="entrada" name="Administrador-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN para autorizar (4 a 8 números)" autocomplete="off" required aria-label="PIN del administrador">
+        </fieldset>
+        <fieldset class="grupo-cuenta" data-rol="Gerente">
+          <legend>Gerente</legend>
+          <input class="entrada" name="Gerente-usuario" placeholder="Usuario" autocomplete="off" required maxlength="40" aria-label="Usuario del gerente">
+          <input class="entrada" name="Gerente-nombre" placeholder="Nombre completo" required maxlength="80" aria-label="Nombre del gerente">
+          <input class="entrada" name="Gerente-contrasena" type="password" placeholder="Contraseña" autocomplete="new-password" required aria-label="Contraseña del gerente">
+          <input class="entrada" name="Gerente-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN para autorizar (4 a 8 números)" autocomplete="off" required aria-label="PIN del gerente">
+        </fieldset>
+        <fieldset class="grupo-cuenta" data-rol="Cajero">
+          <legend>Cajero</legend>
+          <input class="entrada" name="Cajero-usuario" placeholder="Usuario" autocomplete="off" required maxlength="40" aria-label="Usuario del cajero">
+          <input class="entrada" name="Cajero-nombre" placeholder="Nombre completo" required maxlength="80" aria-label="Nombre del cajero">
+          <input class="entrada" name="Cajero-contrasena" type="password" placeholder="Contraseña" autocomplete="new-password" required aria-label="Contraseña del cajero">
+        </fieldset>
+        <p id="error-inicio" class="error-form" role="alert" hidden></p>
+        <button class="btn btn-miel btn-grande" type="submit">Crear cuentas y empezar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

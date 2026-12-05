@@ -1,0 +1,61 @@
+/* style.css — Hoja principal: tokens de diseño en :root (colores, letra, medidas) de Cantones Mis Delicias.
+   Mismos colores del sistema anterior: miel, naranja tostado, crema y café. */
+@font-face { font-family: "Jakarta"; src: url("../fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Jakarta"; src: url("../fonts/plus-jakarta-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Jakarta"; src: url("../fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Jakarta"; src: url("../fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Jakarta"; src: url("../fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  --miel: #E8A317;
+  --miel-claro: #F0AE22;
+  --naranja: #C45C00;
+  --cafe: #3D2914;
+  --cafe-2: #2E1E0E;
+  --crema: #FFF8E7;
+  --crema-2: #FFF3D6;
+  --borde: #EBD9AE;
+  --borde-suave: #F0E2BF;
+  --linea: #F3E7C9;
+  --texto: #3D2914;
+  --texto-suave: #7A6552;
+  --verde: #5F8A3A;
+  --verde-oscuro: #3f6526;
+  --verde-fondo: #E7F0DF;
+  --rojo: #C0392B;
+  --rojo-fondo: #FDECEA;
+  --rojo-texto: #8e1f15;
+  --azul: #2D6A8F;
+  --azul-fondo: #E8F0F6;
+  --ambar-fondo: #FDECC8;
+  --ambar-texto: #8a4b00;
+  --blanco: #ffffff;
+
+  --letra: "Jakarta", "Segoe UI", system-ui, sans-serif;
+  --radio: 18px;
+  --radio-chico: 12px;
+  --sombra: 0 6px 18px -12px rgba(61, 41, 20, 0.35);
+  --sombra-alta: 0 24px 60px -24px rgba(30, 18, 6, 0.55);
+  --ancho-riel: 208px;
+  --ancho-cuenta: 372px;
+}
+
+/* Tema oscuro (Ajustes → Apariencia). La cocina siempre usa fondo oscuro. */
+:root[data-tema="oscuro"] {
+  --crema: #17110b;
+  --crema-2: #241a10;
+  --borde: #3a2c1c;
+  --borde-suave: #2e2216;
+  --linea: #2a1f14;
+  --texto: #f3e6cc;
+  --texto-suave: #bda98a;
+  --blanco: #1f170e;
+  --verde-fondo: #1f3017;
+  --rojo-fondo: #3a1712;
+  --rojo-texto: #ffb4a8;
+  --azul-fondo: #13283a;
+  --ambar-fondo: #3a2a0c;
+  --ambar-texto: #f5c66a;
+  --sombra: 0 6px 18px -12px rgba(0, 0, 0, 0.8);
+}
+:root[data-letra="grande"] { font-size: 17px; }

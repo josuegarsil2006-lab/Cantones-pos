@@ -1,0 +1,25 @@
+# Compilación
+bin/
+obj/
+salida_exe/
+publicar/
+
+# Paquetes NuGet guardados en la carpeta (632 MB: se descargan solos)
+paquetes/
+
+# Datos reales del restaurante: base, respaldos y llaves de cifrado. NUNCA subir.
+src/Cantones.Api/datos/
+*.db
+*.db-shm
+*.db-wal
+*.db.sha256
+
+# Fotos de productos (se traen del sistema anterior)
+src/Cantones.Api/wwwroot/fotos_productos/
+
+# Visual Studio / Rider / VS Code
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/

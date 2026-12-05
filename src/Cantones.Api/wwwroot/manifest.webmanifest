@@ -1,0 +1,13 @@
+{
+  "name": "Cantones Mis Delicias",
+  "short_name": "Cantones",
+  "start_url": "/app.html",
+  "display": "standalone",
+  "background_color": "#3D2914",
+  "theme_color": "#3D2914",
+  "lang": "es-NI",
+  "icons": [
+    { "src": "/img/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
